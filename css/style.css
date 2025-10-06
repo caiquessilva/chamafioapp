@@ -1,0 +1,154 @@
+/* ==========================
+   BASE
+========================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0F172A;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* ==========================
+   HEADER
+========================== */
+.header {
+  background: linear-gradient(180deg, #0F172A, #1E293B);
+  padding: 0.8rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+}
+.logo-img {
+  width: clamp(120px, 9vw, 160px);
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.6));
+  transition: transform 0.25s ease;
+}
+.logo-img:hover { transform: translateY(-2px); }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.5rem, 1vw, 1rem);
+}
+nav a {
+  color: #f1f1f1;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  transition: color 0.18s ease, transform 0.12s ease;
+}
+nav a:hover { color: #FF6B35; transform: translateY(-1px); }
+nav a.active { color: #FF6B35; }
+
+/* ==========================
+   HERO
+========================== */
+.hero {
+  position: relative;
+  padding: clamp(3rem, 8vh, 5rem) 1rem 3rem;
+  background: url('../imagens/hero-barber.jpg') center/cover no-repeat;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.45); backdrop-filter: blur(2px);
+}
+.hero-content { position: relative; z-index: 1; max-width: 700px; margin: auto; }
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  color: #fff;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+}
+.hero p {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  margin-bottom: 1.5rem; line-height: 1.4; color: #f1f1f1;
+}
+.hero-btns {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+}
+
+/* ==========================
+   BOTÕES NEUTROS
+========================== */
+.btn {
+  padding: 0.7rem 1.6rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-neutral {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+}
+.btn-neutral:hover {
+  background: #fff;
+  color: #0F172A;
+}
+
+/* ==========================
+   FEATURES
+========================== */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  padding: 2.5rem 5%;
+  background: #101828;
+}
+.feature-card {
+  background: #182235;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  text-align: center;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+.feature-card h3 {
+  color: #FF6B35;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+.feature-card p { font-size: 0.95rem; color: #ddd; line-height: 1.4; }
+
+/* ==========================
+   FOOTER
+========================== */
+.footer {
+  background: #0B1220;
+  padding: 1.2rem 0;
+  text-align: center;
+  color: #f0f0f0;
+  font-size: 0.95rem;
+  margin-top: auto;
+}
+
+/* ==========================
+   RESPONSIVO
+========================== */
+@media (max-width: 768px) {
+  .hero { padding: 3rem 1rem; }
+  .hero h1 { font-size: 2.3rem; }
+}
+@media (max-width: 480px) {
+  nav { justify-content: center; gap: 0.6rem; }
+  .btn { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+}

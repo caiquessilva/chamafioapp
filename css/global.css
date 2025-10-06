@@ -1,0 +1,351 @@
+/* ==========================
+   BASE
+========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0F172A;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================
+   HEADER
+========================== */
+.header {
+  background: linear-gradient(180deg, #0F172A, #1E293B);
+  padding: 0.8rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+}
+
+.logo-img {
+  width: clamp(120px, 9vw, 160px);
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.6));
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.5rem, 1vw, 1rem);
+}
+nav a {
+  color: #f1f1f1;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  transition: color 0.18s ease;
+}
+nav a:hover,
+nav a.active {
+  color: #FF6B35;
+}
+
+/* ==========================
+   HERO
+========================== */
+.hero {
+  position: relative;
+  padding: clamp(2rem, 8vh, 4rem) 1rem;
+  background: url('../imagens/hero-barber.jpg') center/cover no-repeat;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  min-height: 70vh;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: auto;
+}
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.hero p {
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  margin-bottom: 1.2rem;
+  line-height: 1.4;
+}
+
+/* ==========================
+   BOTÕES
+========================== */
+.btn {
+  padding: 0.7rem 1.6rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-neutral,
+.btn-outline {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+}
+.btn-neutral:hover,
+.btn-outline:hover {
+  background: #fff;
+  color: #0F172A;
+}
+
+/* BOTÃO FIXO MOBILE */
+.btn-fixo-mobile {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(45deg, #FF4B2B, #FF6B35);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.9rem 2.5rem;
+  border-radius: 50px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+  text-decoration: none;
+  transition: transform 0.3s ease, background 0.3s ease;
+  z-index: 1000;
+  display: none;
+}
+.btn-fixo-mobile:hover {
+  transform: translateX(-50%) scale(1.05);
+}
+
+/* ==========================
+   SEÇÃO AGENDAR
+========================== */
+.agendar {
+  background: #1E293B;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+.agendar h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+.agendar-desc {
+  max-width: 800px;
+  margin: 0 auto 2rem auto;
+  line-height: 1.6;
+  color: #ddd;
+}
+.agendar-list {
+  list-style: none;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: left;
+  line-height: 1.8;
+  color: #eee;
+}
+.agendar-list li {
+  margin-bottom: 0.6rem;
+}
+
+/* ==========================
+   SEÇÃO PLANOS
+========================== */
+.planos {
+  background: #0F172A;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+.planos h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.planos-intro {
+  color: #ddd;
+  margin-bottom: 2rem;
+}
+.planos-subtitle {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+  color: #FF6B35;
+}
+.planos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.plano-card {
+  background: #1E293B;
+  padding: 1.5rem;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.plano-card h4 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: #FF6B35;
+}
+.price {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #fff;
+  font-weight: 600;
+}
+.plano-card ul {
+  list-style: none;
+  margin-bottom: 1rem;
+}
+.plano-card ul li {
+  margin-bottom: 0.5rem;
+  color: #ddd;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+.footer {
+  background: #0B1220;
+  padding: 1.2rem 0;
+  text-align: center;
+  color: #f0f0f0;
+  font-size: 0.95rem;
+  margin-top: auto;
+}
+
+/* ==========================
+   RESPONSIVO
+========================== */
+@media (max-width: 768px) {
+  .btn-fixo-mobile { display: inline-block; }
+  .hero { min-height: 60vh; }
+  nav { justify-content: center; }
+}
+@media (max-width: 480px) {
+  .btn { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+  .planos-grid { gap: 1rem; }
+}
+
+/* ==========================
+   BARBEIROS
+========================== */
+.hero-barbeiros {
+  background: url('../imagens/hero-barbeiros.jpg') center/cover no-repeat;
+  min-height: 45vh;
+}
+
+.barbeiros-list {
+  background: #0F172A;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.barbeiros-list h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #FF6B35;
+}
+
+.barbeiros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.barbeiro-card {
+  background: #1E293B;
+  border-radius: 15px;
+  padding: 1rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+.barbeiro-foto {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 0.8rem;
+  border: 3px solid #FF6B35;
+}
+
+.barbeiro-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.2rem;
+}
+
+.especialidade {
+  color: #ccc;
+  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+}
+
+.btn-insta {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  background: linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+}
+
+.agenda-box {
+  background: #0F172A;
+  padding: 0.8rem;
+  border-radius: 10px;
+  margin-bottom: 0.8rem;
+}
+
+.btn-agendar {
+  display: inline-block;
+  margin-top: 0.5rem;
+  background: #FF6B35;
+  color: #fff;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.btn-agendar:hover { background: #ff864f; }
+
+.map-box iframe {
+  border-radius: 10px;
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+  .barbeiro-foto { width: 100px; height: 100px; }
+}
